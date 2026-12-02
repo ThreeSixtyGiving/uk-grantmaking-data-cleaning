@@ -78,6 +78,7 @@ from `ukgrantmaking.admin.utils.DBViewAdmin`:
 ```python
 from ukgrantmaking.admin.utils import DBViewAdmin
 
+
 class FundersViewAdmin(DBViewAdmin):
     list_display = ("field_one", "field_two")
 ```
