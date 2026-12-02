@@ -1,6 +1,7 @@
 import os
 
 from django.contrib import admin, messages
+from django.contrib.admin.options import ActionLocation
 from django.contrib.contenttypes.admin import GenericTabularInline
 from django.core.exceptions import ValidationError
 from django.db import connection, transaction
@@ -432,7 +433,13 @@ class FunderAdmin(CSVUploadModelAdmin):
             ),
         )
 
-    @admin.action(description="Refresh from Find that Charity")
+    @admin.action(
+        description="Refresh from Find that Charity",
+        location=[
+            ActionLocation.CHANGE_LIST,
+            ActionLocation.CHANGE_FORM,
+        ],
+    )
     def refresh_from_findthatcharity(self, request, queryset):
         """Set the included status of the selected funders to True."""
         org_ids = tuple(queryset.values_list("org_id", flat=True))
@@ -459,7 +466,13 @@ class FunderAdmin(CSVUploadModelAdmin):
             messages.SUCCESS,
         )
 
-    @admin.action(description="Mark as included")
+    @admin.action(
+        description="Mark as included",
+        location=[
+            ActionLocation.CHANGE_LIST,
+            ActionLocation.CHANGE_FORM,
+        ],
+    )
     def set_as_included(self, request, queryset):
         """Set the included status of the selected funders to True."""
         queryset.update(included=True)
@@ -469,17 +482,29 @@ class FunderAdmin(CSVUploadModelAdmin):
             messages.SUCCESS,
         )
 
-    @admin.action(description="Mark as excluded")
+    @admin.action(
+        description="Mark as excluded",
+        location=[
+            ActionLocation.CHANGE_LIST,
+            ActionLocation.CHANGE_FORM,
+        ],
+    )
     def set_as_excluded(self, request, queryset):
         """Set the included status of the selected funders to False."""
         queryset.update(included=False)
         self.message_user(
             request,
-            f"{queryset.count()} funders have been set as included.",
+            f"{queryset.count()} funders have been set as excluded.",
             messages.SUCCESS,
         )
 
-    @admin.action(description="Mark as making grants to individuals")
+    @admin.action(
+        description="Mark as making grants to individuals",
+        location=[
+            ActionLocation.CHANGE_LIST,
+            ActionLocation.CHANGE_FORM,
+        ],
+    )
     def set_as_makes_grants_to_individuals(self, request, queryset):
         """Set the makes_grants_to_individuals of the selected funders to True."""
         queryset.update(makes_grants_to_individuals=True)
@@ -489,7 +514,13 @@ class FunderAdmin(CSVUploadModelAdmin):
             messages.SUCCESS,
         )
 
-    @admin.action(description="Mark as not making grants to individuals")
+    @admin.action(
+        description="Mark as not making grants to individuals",
+        location=[
+            ActionLocation.CHANGE_LIST,
+            ActionLocation.CHANGE_FORM,
+        ],
+    )
     def set_as_not_makes_grants_to_individuals(self, request, queryset):
         """Set the makes_grants_to_individuals of the selected funders to False."""
         queryset.update(makes_grants_to_individuals=False)
@@ -499,7 +530,13 @@ class FunderAdmin(CSVUploadModelAdmin):
             messages.SUCCESS,
         )
 
-    @admin.action(description="Add a tag to selected funders")
+    @admin.action(
+        description="Add a tag to selected funders",
+        location=[
+            ActionLocation.CHANGE_LIST,
+            ActionLocation.CHANGE_FORM,
+        ],
+    )
     def add_tag_to_selected_funders(self, request, queryset):
         """Add a tag to the selected funders."""
         # @TODO Implementation for adding a tag goes here
@@ -509,7 +546,13 @@ class FunderAdmin(CSVUploadModelAdmin):
             messages.SUCCESS,
         )
 
-    @admin.action(description="Remove a tag from selected funders")
+    @admin.action(
+        description="Remove a tag from selected funders",
+        location=[
+            ActionLocation.CHANGE_LIST,
+            ActionLocation.CHANGE_FORM,
+        ],
+    )
     def remove_tag_from_selected_funders(self, request, queryset):
         """Remove a tag from the selected funders."""
         # @TODO Implementation for removing a tag goes here
@@ -519,8 +562,8 @@ class FunderAdmin(CSVUploadModelAdmin):
             messages.SUCCESS,
         )
 
-    def get_actions(self, request):
-        actions = super().get_actions(request)
+    def get_actions(self, request, action_location=ActionLocation.CHANGE_LIST):
+        actions = super().get_actions(request, action_location=action_location)
 
         action_fields = [
             Action("Segment", "segment", FunderSegment, False),
