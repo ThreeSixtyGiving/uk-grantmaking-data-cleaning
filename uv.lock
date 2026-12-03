@@ -1741,7 +1741,7 @@ requires-dist = [
     { name = "datasette" },
     { name = "datasette-auth-existing-cookies", specifier = ">=1.0a1" },
     { name = "dj-database-url" },
-    { name = "django" },
+    { name = "django", specifier = "<6.2" },
     { name = "django-admin-sortable2" },
     { name = "django-click" },
     { name = "django-db-views" },

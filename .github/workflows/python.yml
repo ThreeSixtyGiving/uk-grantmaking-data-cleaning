@@ -6,7 +6,7 @@ jobs:
 
     services:
       postgres_data:
-        image: postgres:19
+        image: postgres:14.5
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
