@@ -6,7 +6,7 @@ readme = "readme.md"
 authors = [{ name = "David Kane", email = "david@dkane.net" }]
 requires-python = ">=3.13"
 dependencies = [
-    "django<6.2",
+    "django<6.1",
     "gunicorn",
     "django-debug-toolbar",
     "django-htmx",
