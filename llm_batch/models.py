@@ -73,10 +73,16 @@ class Job(models.Model):
         FAILED = "failed", "Failed"
 
     prompt = models.ForeignKey(Prompt, related_name="jobs", on_delete=models.CASCADE)
-    input_data = models.JSONField(default=dict, help_text="Values used to render the prompt.")
+    input_data = models.JSONField(
+        default=dict, help_text="Values used to render the prompt."
+    )
     rendered_prompt = models.TextField(help_text="The prompt text sent to the LLM.")
-    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
-    response = models.JSONField(null=True, blank=True, help_text="Parsed JSON response.")
+    status = models.CharField(
+        max_length=20, choices=Status.choices, default=Status.PENDING
+    )
+    response = models.JSONField(
+        null=True, blank=True, help_text="Parsed JSON response."
+    )
     error = models.TextField(blank=True)
     batch = models.ForeignKey(
         "Batch", null=True, blank=True, related_name="jobs", on_delete=models.SET_NULL
@@ -104,13 +110,20 @@ class Batch(models.Model):
         CANCELLED = "cancelled", "Cancelled"
         EXPIRED = "expired", "Expired"
 
-    TERMINAL_STATUSES = {Status.COMPLETED, Status.FAILED, Status.CANCELLED, Status.EXPIRED}
+    TERMINAL_STATUSES = {
+        Status.COMPLETED,
+        Status.FAILED,
+        Status.CANCELLED,
+        Status.EXPIRED,
+    }
 
     prompt = models.ForeignKey(Prompt, related_name="batches", on_delete=models.CASCADE)
     provider_batch_id = models.CharField(max_length=255, blank=True, db_index=True)
     input_file = models.FileField(upload_to="llm_batch/batches/")
     provider_input_file_id = models.CharField(max_length=255, blank=True)
-    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+    status = models.CharField(
+        max_length=20, choices=Status.choices, default=Status.PENDING
+    )
     error = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

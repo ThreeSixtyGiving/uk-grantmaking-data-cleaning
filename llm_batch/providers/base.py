@@ -80,4 +80,6 @@ class BaseProvider(ABC):
             return BatchResult(custom_id=custom_id, error=str(data["error"]))
         body = data.get("response", {}).get("body", {})
         content = body.get("choices", [{}])[0].get("message", {}).get("content", "")
-        return BatchResult(custom_id=custom_id, response=json.loads(content), extra=data)
+        return BatchResult(
+            custom_id=custom_id, response=json.loads(content), extra=data
+        )

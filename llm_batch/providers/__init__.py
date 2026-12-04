@@ -10,7 +10,9 @@ def get_provider(provider_path=None):
 
     Falls back to the ``LLM_BATCH_PROVIDER`` setting when no path is given.
     """
-    path = provider_path or conf.get_setting("LLM_BATCH_PROVIDER") or DEFAULT_PROVIDER_PATH
+    path = (
+        provider_path or conf.get_setting("LLM_BATCH_PROVIDER") or DEFAULT_PROVIDER_PATH
+    )
     provider_class = import_string(path)
     return provider_class()
 

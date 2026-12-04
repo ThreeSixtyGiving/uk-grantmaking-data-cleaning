@@ -5,82 +5,210 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Prompt',
+            name="Prompt",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=255, unique=True)),
-                ('description', models.TextField(blank=True)),
-                ('provider', models.CharField(blank=True, help_text='Dotted path to a BaseProvider subclass. Defaults to LLM_BATCH_PROVIDER.', max_length=255)),
-                ('model', models.CharField(blank=True, help_text='Model to use. Defaults to LLM_BATCH_MODEL.', max_length=255)),
-                ('system_prompt', models.TextField(blank=True)),
-                ('prompt_template', models.TextField(help_text="Prompt template; ``{placeholders}`` are filled from the job's input data.")),
-                ('response_schema', models.JSONField(help_text='JSON schema the LLM must conform its response to.')),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("name", models.CharField(max_length=255, unique=True)),
+                ("description", models.TextField(blank=True)),
+                (
+                    "provider",
+                    models.CharField(
+                        blank=True,
+                        help_text="Dotted path to a BaseProvider subclass. Defaults to LLM_BATCH_PROVIDER.",
+                        max_length=255,
+                    ),
+                ),
+                (
+                    "model",
+                    models.CharField(
+                        blank=True,
+                        help_text="Model to use. Defaults to LLM_BATCH_MODEL.",
+                        max_length=255,
+                    ),
+                ),
+                ("system_prompt", models.TextField(blank=True)),
+                (
+                    "prompt_template",
+                    models.TextField(
+                        help_text="Prompt template; ``{placeholders}`` are filled from the job's input data."
+                    ),
+                ),
+                (
+                    "response_schema",
+                    models.JSONField(
+                        help_text="JSON schema the LLM must conform its response to."
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
             ],
             options={
-                'ordering': ['-created_at'],
+                "ordering": ["-created_at"],
             },
         ),
         migrations.CreateModel(
-            name='ProviderFile',
+            name="ProviderFile",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=255)),
-                ('file', models.FileField(upload_to='llm_batch/files/')),
-                ('provider', models.CharField(default='mistral', max_length=100)),
-                ('provider_file_id', models.CharField(blank=True, max_length=255)),
-                ('purpose', models.CharField(default='batch', max_length=50)),
-                ('uploaded_at', models.DateTimeField(blank=True, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("name", models.CharField(max_length=255)),
+                ("file", models.FileField(upload_to="llm_batch/files/")),
+                ("provider", models.CharField(default="mistral", max_length=100)),
+                ("provider_file_id", models.CharField(blank=True, max_length=255)),
+                ("purpose", models.CharField(default="batch", max_length=50)),
+                ("uploaded_at", models.DateTimeField(blank=True, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
             ],
             options={
-                'ordering': ['-created_at'],
+                "ordering": ["-created_at"],
             },
         ),
         migrations.CreateModel(
-            name='Batch',
+            name="Batch",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('provider_batch_id', models.CharField(blank=True, db_index=True, max_length=255)),
-                ('input_file', models.FileField(upload_to='llm_batch/batches/')),
-                ('provider_input_file_id', models.CharField(blank=True, max_length=255)),
-                ('status', models.CharField(choices=[('pending', 'Pending (not yet submitted)'), ('VALIDATING', 'Validating'), ('IN_PROGRESS', 'In progress'), ('completed', 'Completed'), ('failed', 'Failed'), ('cancelled', 'Cancelled'), ('expired', 'Expired')], default='pending', max_length=20)),
-                ('error', models.TextField(blank=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('completed_at', models.DateTimeField(blank=True, null=True)),
-                ('prompt', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='batches', to='llm_batch.prompt')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "provider_batch_id",
+                    models.CharField(blank=True, db_index=True, max_length=255),
+                ),
+                ("input_file", models.FileField(upload_to="llm_batch/batches/")),
+                (
+                    "provider_input_file_id",
+                    models.CharField(blank=True, max_length=255),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("pending", "Pending (not yet submitted)"),
+                            ("VALIDATING", "Validating"),
+                            ("IN_PROGRESS", "In progress"),
+                            ("completed", "Completed"),
+                            ("failed", "Failed"),
+                            ("cancelled", "Cancelled"),
+                            ("expired", "Expired"),
+                        ],
+                        default="pending",
+                        max_length=20,
+                    ),
+                ),
+                ("error", models.TextField(blank=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("completed_at", models.DateTimeField(blank=True, null=True)),
+                (
+                    "prompt",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="batches",
+                        to="llm_batch.prompt",
+                    ),
+                ),
             ],
             options={
-                'ordering': ['-created_at'],
+                "ordering": ["-created_at"],
             },
         ),
         migrations.CreateModel(
-            name='Job',
+            name="Job",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('input_data', models.JSONField(default=dict, help_text='Values used to render the prompt.')),
-                ('rendered_prompt', models.TextField(help_text='The prompt text sent to the LLM.')),
-                ('status', models.CharField(choices=[('pending', 'Pending'), ('submitted', 'Submitted'), ('completed', 'Completed'), ('failed', 'Failed')], default='pending', max_length=20)),
-                ('response', models.JSONField(blank=True, help_text='Parsed JSON response.', null=True)),
-                ('error', models.TextField(blank=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('batch', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='jobs', to='llm_batch.batch')),
-                ('prompt', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='jobs', to='llm_batch.prompt')),
-                ('files', models.ManyToManyField(blank=True, related_name='jobs', to='llm_batch.providerfile')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "input_data",
+                    models.JSONField(
+                        default=dict, help_text="Values used to render the prompt."
+                    ),
+                ),
+                (
+                    "rendered_prompt",
+                    models.TextField(help_text="The prompt text sent to the LLM."),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("pending", "Pending"),
+                            ("submitted", "Submitted"),
+                            ("completed", "Completed"),
+                            ("failed", "Failed"),
+                        ],
+                        default="pending",
+                        max_length=20,
+                    ),
+                ),
+                (
+                    "response",
+                    models.JSONField(
+                        blank=True, help_text="Parsed JSON response.", null=True
+                    ),
+                ),
+                ("error", models.TextField(blank=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "batch",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name="jobs",
+                        to="llm_batch.batch",
+                    ),
+                ),
+                (
+                    "prompt",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="jobs",
+                        to="llm_batch.prompt",
+                    ),
+                ),
+                (
+                    "files",
+                    models.ManyToManyField(
+                        blank=True, related_name="jobs", to="llm_batch.providerfile"
+                    ),
+                ),
             ],
             options={
-                'ordering': ['-created_at'],
+                "ordering": ["-created_at"],
             },
         ),
     ]

@@ -5,7 +5,9 @@ from llm_batch.models import Job, Prompt
 
 
 class Command(BaseCommand):
-    help = "Build a batch file from a prompt's pending jobs and submit it to the provider."
+    help = (
+        "Build a batch file from a prompt's pending jobs and submit it to the provider."
+    )
 
     def add_arguments(self, parser):
         parser.add_argument("--prompt", required=True, help="Name of the prompt.")

@@ -10,13 +10,17 @@ class Command(BaseCommand):
     help = "Send a one-off job for a prompt and store the JSON response."
 
     def add_arguments(self, parser):
-        parser.add_argument("--prompt", required=True, help="Name of the prompt to run.")
+        parser.add_argument(
+            "--prompt", required=True, help="Name of the prompt to run."
+        )
         parser.add_argument(
             "--input",
             required=True,
             help="JSON object with the input data used to render the prompt template.",
         )
-        parser.add_argument("--prompt-text", help="Explicit prompt text (overrides the template).")
+        parser.add_argument(
+            "--prompt-text", help="Explicit prompt text (overrides the template)."
+        )
 
     def handle(self, *args, **options):
         try:
