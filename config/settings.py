@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.postgres",
     "django.contrib.humanize",
+    "llm_batch",
     "django_db_views",
     "django_htmx",
     "debug_toolbar",
@@ -218,7 +219,7 @@ AWS_S3_ENDPOINT_URL = os.environ.get(
 # Storage backends
 STORAGES = {
     "default": {
-        "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
@@ -236,3 +237,4 @@ MIN_DOC_LENGTH = 1000
 # Find that Charity connection details
 FTC_API_KEY = os.environ.get("FTC_API_KEY")
 FTC_API_URL = os.environ.get("FTC_API_URL", "https://findthatcharity.uk/api/v1")
+LLM_BATCH_MISTRAL_API_KEY = os.environ.get("MISTRAL_API_KEY")
